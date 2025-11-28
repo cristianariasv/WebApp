@@ -1,0 +1,24 @@
+package Modelo;
+
+import java.time.LocalDate;
+
+public class Consulta{
+    private int id;
+    private int petId;
+    private LocalDate fecha;
+    private String sintomas;
+    private String tratamiento;
+
+    public Consulta() {}
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public int getPetId() { return petId; }
+    public void setPetId(int petId) { this.petId = petId; }
+    public LocalDate getFecha() { return fecha; }
+    public void setFecha(LocalDate fecha) { this.fecha = fecha; }
+    public String getSintomas() { return sintomas; }
+    public void setSintomas(String sintomas) { this.sintomas = sintomas; }
+    public String getTratamiento() { return tratamiento; }
+    public void setTratamiento(String tratamiento) { this.tratamiento = tratamiento; }
+}

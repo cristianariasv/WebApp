@@ -1,0 +1,72 @@
+package Controller;
+
+import DAOImplement.VentaDAOImp;
+import com.google.gson.Gson;
+import modelo.Venta;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.List;
+
+@WebServlet("/VentaController")
+public class VentaController extends HttpServlet {
+
+    private VentaDAOImp dao = new VentaDAOImp();
+    private Gson gson = new Gson();
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) 
+            throws ServletException, IOException {
+
+        BufferedReader reader = req.getReader();
+        DataRequest dataReq = gson.fromJson(reader, DataRequest.class);
+
+        resp.setContentType("application/json");
+
+        try {
+            if ("create".equals(dataReq.action)) {
+
+                Venta v = dataReq.data.toVenta();
+                int id = dao.save(v);
+
+                resp.getWriter().write("{\"id\":" + id + "}");
+            }
+
+        } catch (Exception e) {
+            resp.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
+        }
+    }
+
+    private static class DataRequest {
+        String action;
+        VentaData data;
+    }
+
+    private static class VentaData {
+        String fecha;
+        Double precio;
+        Integer clientId;
+        String vendedor;
+        String accesorios;
+        List<Integer> petIds;
+
+        Venta toVenta() {
+            Venta v = new Venta();
+
+            if (fecha != null && !fecha.isEmpty())
+                v.setFecha(LocalDate.parse(fecha));
+
+            v.setPrecio(precio != null ? precio : 0);
+            v.setClientId(clientId);
+            v.setVendedor(vendedor);
+            v.setAccesorios(accesorios);
+            v.setPetIds(petIds);
+
+            return v;
+        }
+    }
+}

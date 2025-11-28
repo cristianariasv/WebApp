@@ -1,0 +1,10 @@
+package DAO;
+
+
+
+import java.util.List;
+import modelo.Consulta;
+
+public interface ConsultaDAO extends GenericoDAO<Consulta> {
+    List<Consulta> findByPet(int petId) throws Exception;
+}

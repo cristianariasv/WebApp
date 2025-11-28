@@ -1,0 +1,9 @@
+package DAO;
+
+import java.util.List;
+import modelo.Mascota;
+
+public interface MascotaDAO extends GenericoDAO<Mascota> {
+    List<Mascota> findByOwner(int ownerId) throws Exception;
+    List<Mascota> findAvailable() throws Exception;
+}

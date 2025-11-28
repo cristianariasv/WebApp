@@ -1,0 +1,31 @@
+package Modelo;
+
+import java.time.LocalDate;
+import java.util.List;
+
+public class Venta {
+    private int id;
+    private LocalDate fecha;
+    private double precio;
+    private int clientId;
+    private String vendedor;
+    private String accesorios; 
+    private List<Integer> petIds;
+
+    public Venta() {}
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public LocalDate getFecha() { return fecha; }
+    public void setFecha(LocalDate fecha) { this.fecha = fecha; }
+    public double getPrecio() { return precio; }
+    public void setPrecio(double precio) { this.precio = precio; }
+    public int getClientId() { return clientId; }
+    public void setClientId(int clientId) { this.clientId = clientId; }
+    public String getVendedor() { return vendedor; }
+    public void setVendedor(String vendedor) { this.vendedor = vendedor; }
+    public String getAccesorios() { return accesorios; }
+    public void setAccesorios(String accesorios) { this.accesorios = accesorios; }
+    public List<Integer> getPetIds() { return petIds; }
+    public void setPetIds(List<Integer> petIds) { this.petIds = petIds; }
+}

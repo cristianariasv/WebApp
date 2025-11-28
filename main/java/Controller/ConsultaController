@@ -1,0 +1,66 @@
+package Controller;
+
+import DAOImplement.ConsultaDAOImp;
+import com.google.gson.Gson;
+import modelo.Consulta;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.time.LocalDate;
+
+@WebServlet("/ConsultaController")
+public class ConsultaController extends HttpServlet {
+
+    private ConsultaDAOImp dao = new ConsultaDAOImp();
+    private Gson gson = new Gson();
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) 
+            throws ServletException, IOException {
+
+        BufferedReader reader = req.getReader();
+        DataRequest dataReq = gson.fromJson(reader, DataRequest.class);
+
+        resp.setContentType("application/json");
+
+        try {
+            if ("create".equals(dataReq.action)) {
+
+                Consulta c = dataReq.data.toConsulta();
+                int id = dao.save(c);
+
+                resp.getWriter().write("{\"id\":" + id + "}");
+            }
+
+        } catch (Exception e) {
+            resp.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
+        }
+    }
+
+    private static class DataRequest {
+        String action;
+        ConsultaData data;
+    }
+
+    private static class ConsultaData {
+        Integer petId;
+        String fecha;
+        String sintomas;
+        String tratamiento;
+
+        Consulta toConsulta() {
+            Consulta c = new Consulta();
+            c.setPetId(petId);
+
+            if (fecha != null && !fecha.isEmpty())
+                c.setFecha(LocalDate.parse(fecha));
+
+            c.setSintomas(sintomas);
+            c.setTratamiento(tratamiento);
+            return c;
+        }
+    }
+}

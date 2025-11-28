@@ -1,0 +1,48 @@
+package Modelo;
+
+import java.time.LocalDate;
+
+public class Mascota {
+    private int id;
+    private String nombre;
+    private String raza;
+    private int edad;
+    private String vacunas;
+    private String tipo;
+    private double peso;
+    private String estado;
+    private LocalDate fechaIngreso;
+    private String lugarOrigen;
+    private String genero;
+    private Integer ownerId;
+
+    public Mascota() {}
+
+    //Acá se implementan los getter y los setters
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    public String getRaza() { return raza; }
+    public void setRaza(String raza) { this.raza = raza; }
+    public int getEdad() { return edad; }
+    public void setEdad(int edad) { this.edad = edad; }
+    public String getVacunas() { return vacunas; }
+    public void setVacunas(String vacunas) { this.vacunas = vacunas; }
+    public String getTipo() { return tipo; }
+    public void setTipo(String tipo) { this.tipo = tipo; }
+    public double getPeso() { return peso; }
+    public void setPeso(double peso) { this.peso = peso; }
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
+    public LocalDate getFechaIngreso() { return fechaIngreso; }
+    public void setFechaIngreso(LocalDate fechaIngreso) { this.fechaIngreso = fechaIngreso; }
+    public String getLugarOrigen() { return lugarOrigen; }
+    public void setLugarOrigen(String lugarOrigen) { this.lugarOrigen = lugarOrigen; }
+    public String getGenero() { return genero; }
+    public void setGenero(String genero) { this.genero = genero; }
+    public Integer getOwnerId() { return ownerId; }
+    public void setOwnerId(Integer ownerId) { this.ownerId = ownerId; }
+}
+
+

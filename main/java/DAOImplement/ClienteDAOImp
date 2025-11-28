@@ -1,0 +1,91 @@
+package DAOImplement;
+
+
+
+import dao.ClienteDAO;
+
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import modelo.Cliente;
+import util.DBConnection;
+
+public class ClienteDAOImp implements ClienteDAO {
+
+    @Override
+    public int save(Cliente c) throws Exception {
+        String sql = "INSERT INTO clients(nombres,direccion,telefono) VALUES(?,?,?)";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, c.getNombres());
+            ps.setString(2, c.getDireccion());
+            ps.setString(3, c.getTelefono());
+            ps.executeUpdate();
+            ResultSet rs = ps.getGeneratedKeys();
+            if (rs.next()) return rs.getInt(1);
+            return -1;
+        }
+    }
+
+    @Override
+    public boolean update(Cliente c) throws Exception {
+        String sql = "UPDATE clients SET nombres=?, direccion=?, telefono=? WHERE id=?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, c.getNombres());
+            ps.setString(2, c.getDireccion());
+            ps.setString(3, c.getTelefono());
+            ps.setInt(4, c.getId());
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    @Override
+    public boolean delete(int id) throws Exception {
+        String sql = "DELETE FROM clients WHERE id=?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    @Override
+    public Cliente findById(int id) throws Exception {
+        String sql = "SELECT * FROM clients WHERE id=?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1,id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                Cliente c = new Cliente();
+                c.setId(rs.getInt("id"));
+                c.setNombres(rs.getString("nombres"));
+                c.setDireccion(rs.getString("direccion"));
+                c.setTelefono(rs.getString("telefono"));
+                return c;
+            }
+            return null;
+        }
+    }
+
+    @Override
+    public List<Cliente> findAll() throws Exception {
+        String sql = "SELECT * FROM clients";
+        List<Cliente> list = new ArrayList<>();
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Cliente c = new Cliente();
+                c.setId(rs.getInt("id"));
+                c.setNombres(rs.getString("nombres"));
+                c.setDireccion(rs.getString("direccion"));
+                c.setTelefono(rs.getString("telefono"));
+                list.add(c);
+            }
+        }
+        return list;
+    }
+}

@@ -1,0 +1,106 @@
+package controller;
+
+import DAOImplement.MascotaDAOImp;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import modelo.Mascota;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.time.LocalDate;
+
+@WebServlet("/MascotaController")
+public class MascotaController extends HttpServlet {
+
+    private final MascotaDAOImp dao = new MascotaDAOImp();
+    private final Gson gson = new Gson();
+
+    @Override
+protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    resp.setContentType("application/json;charset=UTF-8");
+    try {
+        String idStr = req.getParameter("id");
+        if (idStr != null) {
+            int id = Integer.parseInt(idStr);
+            Object obj = dao.findById(id); // cliente o mascota
+            resp.getWriter().write(new Gson().toJson(obj));
+            return;
+        }
+        List<?> lista = dao.findAll();
+        resp.getWriter().write(new Gson().toJson(lista));
+    } catch (Exception e) {
+        resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+        resp.getWriter().write(new Gson().toJson(Map.of("error", e.getMessage())));
+    }
+}
+
+
+   @Override
+protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    resp.setContentType("application/json;charset=UTF-8");
+    try (BufferedReader reader = req.getReader()) {
+        // Para Cliente:
+        Cliente c = new Gson().fromJson(reader, Cliente.class);
+        int id = dao.save(c);
+        resp.getWriter().write(new Gson().toJson(Map.of("id", id)));
+    } catch (Exception e) {
+        resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+        resp.getWriter().write(new Gson().toJson(Map.of("error", e.getMessage())));
+    }
+}
+
+    }
+
+    @Override
+    protected void doPut(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        resp.setContentType("application/json;charset=UTF-8");
+        try (BufferedReader reader = req.getReader()) {
+            JsonObject reqJson = gson.fromJson(reader, JsonObject.class);
+            JsonObject data = reqJson.getAsJsonObject("data");
+
+            Mascota m = new Mascota();
+            m.setId(data.get("id").getAsInt());
+            m.setNombre(data.has("nombre") && !data.get("nombre").isJsonNull() ? data.get("nombre").getAsString() : null);
+            m.setRaza(data.has("raza") && !data.get("raza").isJsonNull() ? data.get("raza").getAsString() : null);
+            m.setEdad(data.has("edad") && !data.get("edad").isJsonNull() ? data.get("edad").getAsInt() : 0);
+            m.setVacunas(data.has("vacunas") && !data.get("vacunas").isJsonNull() ? data.get("vacunas").getAsString() : null);
+            m.setTipo(data.has("tipo") && !data.get("tipo").isJsonNull() ? data.get("tipo").getAsString() : null);
+            m.setPeso(data.has("peso") && !data.get("peso").isJsonNull() ? data.get("peso").getAsDouble() : 0.0);
+            m.setEstado(data.has("estado") && !data.get("estado").isJsonNull() ? data.get("estado").getAsString() : null);
+            if (data.has("fechaIngreso") && !data.get("fechaIngreso").isJsonNull()) {
+                String f = data.get("fechaIngreso").getAsString();
+                if (!f.isEmpty()) m.setFechaIngreso(LocalDate.parse(f));
+            }
+            m.setLugarOrigen(data.has("lugarOrigen") && !data.get("lugarOrigen").isJsonNull() ? data.get("lugarOrigen").getAsString() : null);
+            m.setGenero(data.has("genero") && !data.get("genero").isJsonNull() ? data.get("genero").getAsString() : null);
+            if (data.has("ownerId") && !data.get("ownerId").isJsonNull()) m.setOwnerId(data.get("ownerId").getAsInt());
+
+            boolean ok = dao.update(m);
+            resp.getWriter().write("{\"updated\":" + ok + "}");
+        } catch (Exception e) {
+            resp.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
+        }
+    
+
+    @Override
+    protected void doDelete(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        resp.setContentType("application/json;charset=UTF-8");
+        try {
+            String idStr = req.getParameter("id");
+            if (idStr == null) {
+                resp.getWriter().write("{\"error\":\"Missing id parameter\"}");
+                return;
+            }
+            int id = Integer.parseInt(idStr);
+            boolean ok = dao.delete(id);
+            resp.getWriter().write("{\"deleted\":" + ok + "}");
+        } catch (Exception e) {
+            resp.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
+        }
+    }
+}

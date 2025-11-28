@@ -1,0 +1,50 @@
+package DAO;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ClienteDAO {
+
+    Connection con;
+    PreparedStatement ps;
+    ResultSet rs;
+
+    public ClienteDAO() {
+        con = Conexion.getConnection();
+    }
+
+    public void insertar(Cliente c) {
+        try {
+            ps = con.prepareStatement("INSERT INTO cliente(nombres, direccion, telefono) VALUES (?, ?, ?)");
+            ps.setString(1, c.getNombres());
+            ps.setString(2, c.getDireccion());
+            ps.setString(3, c.getTelefono());
+            ps.executeUpdate();
+        } catch (Exception e) {
+            System.out.println("Error insertando cliente: " + e.getMessage());
+        }
+    }
+
+    public List<Cliente> listar() {
+        List<Cliente> lista = new ArrayList<>();
+
+        try {
+            ps = con.prepareStatement("SELECT * FROM cliente");
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Cliente c = new Cliente();
+                c.setId(rs.getInt("id"));
+                c.setNombres(rs.getString("nombres"));
+                c.setDireccion(rs.getString("direccion"));
+                c.setTelefono(rs.getString("telefono"));
+                lista.add(c);
+            }
+        } catch (Exception e) {
+            System.out.println("Error listando clientes: " + e.getMessage());
+        }
+
+        return lista;
+    }
+}

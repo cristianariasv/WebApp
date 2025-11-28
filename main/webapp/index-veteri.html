@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>MascoCentro</title>
+    <link rel="icon" type="image/x-icon" href="assets/Copilot_20251124_135347.png" />
+
+    <!-- Font Awesome -->
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+    <!-- Core CSS -->
+    <link href="css/styles.css" rel="stylesheet" />
+</head>
+
+<body id="page-top">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand" href="#page-top">MascoCentro</a>
+            <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false"
+                aria-label="Toggle navigation">
+                Menu <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">Acerca de Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Tienda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#signup">Regístrate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contáctanos</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="masthead">
+        <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
+            <div class="text-center">
+                <h1 class="mx-auto my-0 text-uppercase">MascoCentro</h1>
+                <h2 class="text-white-50 mx-auto mt-2 mb-5">
+                    Un centro veterinario donde tus mascotas sentirán el calor del hogar ❤️🐾
+                </h2>
+                <a class="btn btn-primary" href="#about">Conócenos</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section class="about-section text-center" id="about">
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="text-white mb-4">Clínica Veterinaria</h2>
+                    <p class="text-white-50">
+                        Contamos con profesionales especializados para brindar la mejor atención.
+                        Te esperamos para cuidar a tu compañero.
+                    </p>
+                </div>
+            </div>
+            <img class="img-fluid" src="assets/img/img1.jpeg" alt="..." />
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects-section bg-light" id="projects">
+        <div class="container px-4 px-lg-5">
+
+            <div class="row gx-0 mb-4 mb-lg-5 align-items-center">
+                <div class="col-xl-8 col-lg-7">
+                    <img class="img-fluid mb-3 mb-lg-0" src="assets/img/Copilot_20251124_134309.png" alt="..." />
+                </div>
+                <div class="col-xl-4 col-lg-5">
+                    <div class="featured-text text-center text-lg-left">
+                        <h4>Clínica Veterinaria</h4>
+                        <p class="text-black-50 mb-0">Especialistas al cuidado de tus mascotas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row gx-0 mb-5 mb-lg-0 justify-content-center">
+                <div class="col-lg-6"><img class="img-fluid" src="assets/img/tienda.png" alt="..." /></div>
+                <div class="col-lg-6 bg-black text-center h-100 project">
+                    <div class="d-flex h-100">
+                        <div class="project-text w-100 my-auto text-center text-lg-left">
+                            <h4 class="text-white">Tienda</h4>
+                            <p class="text-white-50 mb-0">Accesorios únicos para tu mascota.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row gx-0 justify-content-center">
+                <div class="col-lg-6"><img class="img-fluid" src="assets/img/Vacunacion (1).png" alt="..." /></div>
+                <div class="col-lg-6 bg-black order-lg-first text-center h-100 project">
+                    <div class="d-flex h-100">
+                        <div class="project-text w-100 my-auto text-center text-lg-right">
+                            <h4 class="text-white">Vacunación</h4>
+                            <p class="text-white-50 mb-0">Planes de vacunación para todos los animales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SIGNUP (CRUD AREA) -->
+    <section class="signup-section" id="signup">
+        <div class="container px-4 px-lg-5 text-center">
+
+            <h2 class="text-white mb-5">Registra clientes y mascotas 🐶🐱</h2>
+
+            <!-- FORM CLIENTE -->
+            <section class="form-panel bg-light p-4">
+                <h3>Registrar Cliente</h3>
+                <input id="cli-nombre" class="form-control mb-2" placeholder="Nombre completo">
+                <input id="cli-direccion" class="form-control mb-2" placeholder="Dirección">
+                <input id="cli-telefono" class="form-control mb-3" placeholder="Teléfono">
+                <button onclick="registrarCliente()" class="btn btn-primary">Registrar Cliente</button>
+            </section>
+
+            <!-- TABLA CLIENTES -->
+            <section class="form-panel bg-white p-4 mt-4">
+                <h3>Clientes Registrados</h3>
+                <button onclick="cargarClientes()" class="btn btn-success mb-3">Cargar Clientes</button>
+
+                <table id="tablaClientes" class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombres</th>
+                            <th>Dirección</th>
+                            <th>Teléfono</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <!-- FORM MASCOTA -->
+            <section class="form-panel bg-light p-4 mt-5">
+                <h3>Registrar Mascota</h3>
+
+                <input id="mas-nombre" class="form-control mb-2" placeholder="Nombre">
+                <input id="mas-raza" class="form-control mb-2" placeholder="Raza">
+                <input id="mas-edad" class="form-control mb-2" type="number" placeholder="Edad">
+                <input id="mas-vac" class="form-control mb-2" placeholder="Vacunas">
+                <input id="mas-tipo" class="form-control mb-2" placeholder="Tipo">
+                <input id="mas-peso" class="form-control mb-2" type="number" placeholder="Peso">
+                <input id="mas-estado" class="form-control mb-2" placeholder="Estado">
+                <input id="mas-fecha" class="form-control mb-2" type="date">
+                <input id="mas-origen" class="form-control mb-2" placeholder="Lugar de origen">
+                <input id="mas-genero" class="form-control mb-2" placeholder="Género">
+                <input id="mas-owner" class="form-control mb-3" type="number" placeholder="ID dueño (opcional)">
+
+                <button onclick="registrarMascota()" class="btn btn-primary">Guardar Mascota</button>
+            </section>
+
+            <!-- TABLA MASCOTAS -->
+            <section class="form-panel bg-white p-4 mt-4">
+                <h3>Mascotas Registradas</h3>
+                <button onclick="cargarMascotas()" class="btn btn-success mb-3">Cargar Mascotas</button>
+
+                <table id="tablaMascotas" class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Raza</th>
+                            <th>Edad</th>
+                            <th>Tipo</th>
+                            <th>ID Dueño</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section bg-black" id="contact">
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5">
+
+                <div class="col-md-4 mb-3">
+                    <div class="card py-4 h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-map-marked-alt text-primary mb-2"></i>
+                            <h4 class="text-uppercase">Dirección</h4>
+                            <hr class="my-4 mx-auto" />
+                            <div class="small text-black-50">La Palera, Denis, COL</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <div class="card py-4 h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-envelope text-primary mb-2"></i>
+                            <h4 class="text-uppercase">Correo</h4>
+                            <hr class="my-4 mx-auto" />
+                            <div class="small text-black-50">mascotienda@petmail.com</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <div class="card py-4 h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-mobile-alt text-primary mb-2"></i>
+                            <h4 class="text-uppercase">Teléfono</h4>
+                            <hr class="my-4 mx-auto" />
+                            <div class="small text-black-50">3124567890</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="social d-flex justify-content-center">
+                <a class="mx-2" href="#"><i class="fab fa-twitter"></i></a>
+                <a class="mx-2" href="#"><i class="fab fa-facebook-f"></i></a>
+                <a class="mx-2" href="#"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer bg-black small text-center text-white-50">
+        <div class="container px-4 px-lg-5">Copyright © MascoCentro 2023</div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js"></script>
+    <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+package dao;
+
+
+import java.util.List;
+import modelo.Venta;
+
+public interface VentaDAO extends GenericoDAO<Venta> {
+    List<Venta> findByClient(int clientId) throws Exception;
+}
+
